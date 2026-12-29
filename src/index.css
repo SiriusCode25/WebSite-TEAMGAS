@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-tg-amber: #F5A600;
+  --color-tg-amber-hover: #DDA000;
+  --color-tg-amber-ink: #A96B00;
+  --color-tg-obsidian: #0B0C0E;
+  --color-tg-carbon: #141619;
+  --color-tg-graphite: #1E2126;
+  --color-tg-mineral: #F5F5F2;
+  --color-tg-stone: #ECECE8;
+  --color-tg-ink: #111315;
+  --color-tg-muted: #525760;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-tg-ink);
+    background-color: #ffffff;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tg-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Compositor-only keyframes */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes routeSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mobileDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes whatsappRipple {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.44);
+  }
+}
+
+/* Smooth architectural scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Multi-page route transition & sweep */
+.page-enter {
+  animation: pageEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.route-sweep {
+  transform-origin: left center;
+  animation: routeSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered entrances */
+.hero-stagger-1 {
+  animation: heroRise 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.hero-stagger-2 {
+  animation: heroRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.hero-stagger-3 {
+  animation: heroRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+.hero-stagger-4 {
+  animation: heroRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+.stagger-item {
+  animation: staggerIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel-swap {
+  animation: panelSwap 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.accent-line-in {
+  transform-origin: left center;
+  animation: lineGrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.ken-burns-ambient {
+  animation: kenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.mobile-drawer-enter {
+  animation: mobileDrawerIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn 0.22s ease-out both;
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Light-sweep hover shine on primary CTA buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Continuous partner marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing ring for floating WhatsApp button */
+.wa-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #25D366;
+  z-index: -1;
+  animation: whatsappRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-enter,
+  .route-sweep,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .stagger-item,
+  .panel-swap,
+  .accent-line-in,
+  .ken-burns-ambient,
+  .mobile-drawer-enter,
+  .modal-backdrop-in,
+  .modal-panel-in,
+  .marquee-track,
+  .wa-ripple::before {
+    animation: none !important;
+  }
+  .btn-shine::after {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
